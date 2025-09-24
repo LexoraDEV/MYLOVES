@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", sans-serif;
+      background: linear-gradient(135deg, #013220, #046307);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 2rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.6);
+      border-bottom: 4px solid #39ff14;
+      text-shadow: 0 0 15px #39ff14, 0 0 25px #ff00ff;
+    }
+
+    .note {
+      margin: 3rem auto;
+      max-width: 650px;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 15px;
+      box-shadow: 0 0 30px #39ff14;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      animation: sourglow 6s linear infinite;
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+
+    @keyframes sourglow {
+      0%   { box-shadow: 0 0 20px #39ff14; }
+      25%  { box-shadow: 0 0 20px #ff3131; }
+      50%  { box-shadow: 0 0 20px #ffde59; }
+      75%  { box-shadow: 0 0 20px #ff00ff; }
+      100% { box-shadow: 0 0 20px #39ff14; }
+    }
+
+    .hardware-divider {
+      margin: 2rem 0;
+      font-size: 1.8rem;
+      letter-spacing: 1rem;
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+
+    .shark {
+      font-size: 4rem;
+      animation: swim 5s ease-in-out infinite;
+      margin-top: 2rem;
+    }
+
+    @keyframes swim {
+      0%, 100% { transform: translateX(-60px);}
+      50% { transform: translateX(60px);}
+    }
+
+    .rune {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 5rem;
+      opacity: 0.15;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { text-shadow: 0 0 20px #39ff14; opacity:0.1; }
+      50%     { text-shadow: 0 0 60px #ffde59; opacity:0.3; }
+    }
+
+    .firebird {
+      margin-top: 2rem;
+      font-size: 2rem;
+      animation: flame 3s infinite alternate;
+    }
+
+    @keyframes flame {
+      from { text-shadow: 0 0 10px #ff3131, 0 0 20px #ff8c00; }
+      to   { text-shadow: 0 0 20px #ffde59, 0 0 30px #ff4500; }
+    }
+
+    .skittle {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg);}
+      100% { transform: translateY(110vh) rotate(360deg);}
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding: 1rem;
+      background: rgba(0,0,0,0.7);
+      font-size: 0.9rem;
+      border-top: 3px solid #2e2e2e;
+    }
+
+    .flag {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+    }
+
+    /* WALL-E & EVE */
+    .walle-eve-container {
+      position: fixed;
+      bottom: 20px;
+      left: -200px;
+      display: flex;
+      align-items: flex-end;
+      gap: 15px;
+      animation: roll 18s linear infinite;
+      z-index: 1000;
+    }
+
+    .walle-bot, .eve-bot {
+      font-size: 3rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .walle-bot {
+      text-shadow: 0 0 10px #ffde59, 0 0 20px #f4c542;
+    }
+
+    .eve-bot {
+      text-shadow: 0 0 15px #39ff14, 0 0 25px #00f0ff;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .heart {
+      font-size: 1.8rem;
+      color: #ff4d6d;
+      opacity: 0;
+      animation: loveFloat 3s infinite;
+      margin-bottom: 30px;
+    }
+
+    @keyframes roll {
+      0% { left: -200px; }
+      50% { left: calc(100% - 200px); }
+      100% { left: -200px; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px);}
+      50% { transform: translateY(-15px);}
+    }
+
+    @keyframes loveFloat {
+      0% { opacity: 0; transform: translateY(0);}
+      30% { opacity: 1; }
+      70% { opacity: 1; transform: translateY(-25px);}
+      100% { opacity: 0; transform: translateY(-40px);}
+    }
+
+    .speech {
+      position: absolute;
+      bottom: 70px;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #444;
+      font-size: 0.9rem;
+      box-shadow: 2px 2px 0px #222;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .walle-speech {
+      background: #f4c542;
+      color: #222;
+      left: -20px; /* bubble to the left of Wall-E */
+    }
+
+    .eve-speech {
+      background: #00f0ff;
+      color: #002244;
+      right: -20px; /* bubble to the right of EVE */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    For You 🦈🍬 <span style="color:#39ff14;">My Hero</span>
+  </header>
+
+  <div class="rune">✧</div>
+
+  <div class="note">
+    <p>💚 To my strongest knight 💚</p>
+    <p>
+      You’re the shark that rules the ocean,  
+      the firebird blazing down the road,  
+      my sour Skittle surprise,  
+      my Wall-E robot heart (with Eva by his side),  
+      and my warrior with a soul of emerald.  
+    </p>
+  </div>
+
+  <div class="hardware-divider">⚙️ 🔩 ⚙️</div>
+  <div class="shark">🦈</div>
+
+  <div class="firebird">🔥🕊️ Firebird Spirit</div>
+
+  <!-- Skittles falling -->
+  <script>
+    const colors = ["🟢","🔴","🟡","🟣","🟠"];
+    for(let i=0;i<25;i++){
+      let s = document.createElement("div");
+      s.className = "skittle";
+      s.innerText = colors[Math.floor(Math.random()*colors.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.animationDuration = (3 + Math.random()*4) + "s";
+      s.style.animationDelay = Math.random()*5 + "s";
+      document.body.appendChild(s);
+    }
+  </script>
+
+  <!-- WALL-E & EVE -->
+  <div class="walle-eve-container">
+    <div class="walle-bot" onclick="talkWallE()">
+      🤖
+      <div class="speech walle-speech" id="walle-speech"></div>
+    </div>
+    <div class="heart">❤️</div>
+    <div class="eve-bot" onclick="talkEve()">
+      👩🏻‍🚀
+      <div class="speech eve-speech" id="eve-speech"></div>
+    </div>
+  </div>
+
+  <script>
+    const wallELines = [
+      "Wall-E loves you 💚",
+      "Directive: Hug Leilani 🤗",
+      "You light up my solar panel ☀️",
+      "Building happiness brick by brick 🧱",
+      "Evaaaa + Wall-E = Love 💛💙",
+      "Wall-E thinks you're amazing 🌟"
+    ];
+
+    const eveLines = [
+      "Tch. You’re lucky I like you 😏",
+      "Stop being cute, it’s annoying 💙",
+      "Ugh… fine, I love you 🙄💙",
+      "You’re ridiculous… but mine 💕",
+      "Don’t make me blast you 💙🔫",
+      "You’re the best, but don’t let it go to your head 😉"
+    ];
+
+    function talkWallE(){
+      const bubble = document.getElementById("walle-speech");
+      bubble.innerText = wallELines[Math.floor(Math.random()*wallELines.length)];
+      bubble.style.display = "block";
+      setTimeout(()=>{ bubble.style.display="none"; }, 2500);
+    }
+
+    function talkEve(){
+      const bubble = document.getElementById("eve-speech");
+      bubble.innerText = eveLines[Math.floor(Math.random()*eveLines.length)];
+      bubble.style.display = "block";
+      setTimeout(()=>{ bubble.style.display="none"; }, 2500);
+    }
+  </script>
+
+  <footer>
+    Made with 💚, neon, runes, fire, Lego bricks, and respect just for you.  
+    <div class="flag">🇺🇸 USA Strong</div>
+  </footer>
+</body>
+</html>
